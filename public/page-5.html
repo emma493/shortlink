@@ -8,6 +8,8 @@
 <title>The Letter at Midnight - Shortlink</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/tutorial.css">
@@ -15,6 +17,7 @@
 <script data-cfasync="false" src="https://sufae.com/1/4681af4c355a0898ae202fb8c86100b7"></script>
 </head>
 <body class="romance-page" data-page="5" data-final="true" data-destination="/final/" data-wait="10">
+<video class="bg-video" autoplay muted loop playsinline></video>
 <div id="petals" aria-hidden="true"></div>
 
 <header class="site-header">
@@ -216,6 +219,48 @@
 })();
 </script>
 <script src="js/ad-reload.js"></script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
+  import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDcn9_XoHec87DSdfmvW4zPGUGyuK1vUqA",
+    authDomain: "favmonet-db.firebaseapp.com",
+    projectId: "favmonet-db",
+    storageBucket: "favmonet-db.firebasestorage.app",
+    messagingSenderId: "630330299831",
+    appId: "1:630330299831:web:d47d35d35c7c8a2aa30432",
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const videoEl = document.querySelector(".bg-video");
+
+  async function loadBackgroundVideo() {
+    try {
+      const videosRef = collection(db, "videos");
+      const q = query(videosRef, where("is_active", "==", true));
+      const snap = await getDocs(q);
+      const videos = [];
+      snap.forEach((doc) => {
+        const data = doc.data();
+        if (data && data.direct_url) {
+          videos.push({ id: doc.id, url: data.direct_url });
+        }
+      });
+      if (videos.length > 0) {
+        const random = videos[Math.floor(Math.random() * videos.length)];
+        videoEl.src = random.url;
+        videoEl.load();
+      }
+    } catch (e) {
+      console.warn("Background video failed to load:", e);
+    }
+  }
+
+  loadBackgroundVideo();
+</script>
 </body>
 </html>
 
