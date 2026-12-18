@@ -36,7 +36,7 @@
   var timerDone = wait === 0;
   var reachedCard = false;
   var CIRC = 264;
-  var SMARTLINK = "https://apiguinee.org/4/cdc7ccdb7e07b0602f45710eddb87837";
+  var SMARTLINK = "https://apiguinee.org/4/98d36779f4c89f525771e03618b5a02f";
 
   function tasks() { return window.shortlinkTasks; }
   function tasksDone() { var t = tasks(); return !t || t.isComplete(); }

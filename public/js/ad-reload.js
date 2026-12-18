@@ -4,12 +4,12 @@
  * they are re-injected immediately with a fresh cache-bust.
  */
 (function () {
-  const SOCIAL_BAR_SRC = "https://biomanos.org/14/e83c3df1d025804eca4fb0e8e81cf573";
-  const POPUNDER_SRC = "https://benchform.org/1/02714438000f2ba1f30b00c100a6036c";
+  const SOCIAL_BAR_SRC = "https://carwheelcn.com/14/21699222c7506bedb0c31e7800c03395";
+  const POPUNDER_SRC = "https://sufae.com/1/4681af4c355a0898ae202fb8c86100b7";
 
   function removeAds() {
-    document.querySelectorAll('script[src*="biomanos.org/14/e83c3df1d025804eca4fb0e8e81cf573"]').forEach((s) => s.remove());
-    document.querySelectorAll('script[src*="benchform.org/1/02714438000f2ba1f30b00c100a6036c"]').forEach((s) => s.remove());
+    document.querySelectorAll('script[src*="carwheelcn.com/14/21699222c7506bedb0c31e7800c03395"]').forEach((s) => s.remove());
+    document.querySelectorAll('script[src*="sufae.com/1/4681af4c355a0898ae202fb8c86100b7"]').forEach((s) => s.remove());
   }
 
   function injectScript(src) {
@@ -27,8 +27,8 @@
   }
 
   function adsArePresent() {
-    const social = document.querySelector('script[src*="biomanos.org/14/e83c3df1d025804eca4fb0e8e81cf573"]');
-    const pop = document.querySelector('script[src*="benchform.org/1/02714438000f2ba1f30b00c100a6036c"]');
+    const social = document.querySelector('script[src*="carwheelcn.com/14/21699222c7506bedb0c31e7800c03395"]');
+    const pop = document.querySelector('script[src*="sufae.com/1/4681af4c355a0898ae202fb8c86100b7"]');
     return Boolean(social && pop);
   }
 
