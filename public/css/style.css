@@ -56,6 +56,18 @@ img,svg{max-width:100%}
   100%{transform:translate3d(var(--drift,60px),110vh,0) rotate(540deg);opacity:0}
 }
 
+/* ---------- background video (index.html landing) ---------- */
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
+}
+
 /* ---------- header ---------- */
 .site-header{
   position:sticky;top:0;z-index:50;
